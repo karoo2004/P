@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Karim — Voice Over Artist &amp; Creative</title>
+<meta name="description" content="Karim is a voice over artist, dubbing performer, video editor and content writer creating cinematic audio and visual experiences.">
+<meta property="og:title" content="Karim — Voice Over Artist & Creative">
+<meta property="og:description" content="A portfolio that should be heard, not only seen.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎙️</text></svg>">
+<link rel="preload" as="image" href="images/karim.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Manrope:wght@300;400;500;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0B0B0D; --charcoal:#141416; --white:#F2F0EB; --gray:#9A9A9A; --gold:#C6A86A;
+  --line:rgba(242,240,235,0.10);
+  box-sizing:border-box;
+}
+:root:not([data-theme="light"]){ --bg:var(--black); --fg:var(--white); }
+:root[data-theme="light"]{ --bg:var(--black); --fg:var(--white); }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:var(--black); --fg:var(--white); } }
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; scroll-padding-top:env(safe-area-inset-top,0px); }
+body{ margin:0; background:var(--bg); color:var(--fg); font-family:'Manrope',sans-serif; font-weight:300; overflow-x:hidden; }
+html[dir="rtl"] body{ font-family:'IBM Plex Sans Arabic','Manrope',sans-serif; }
+h1,h2,h3{ font-family:'Cormorant Garamond',serif; font-weight:600; margin:0; letter-spacing:.01em; }
+html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3{ font-family:'IBM Plex Sans Arabic',serif; font-weight:600; }
+p{ margin:0; color:var(--gray); line-height:1.75; }
+a{ color:inherit; }
+.wrap{ max-width:1100px; margin:0 auto; padding:0 28px; }
+.label{ font-family:'Manrope',sans-serif; font-size:.8rem; letter-spacing:.14em; color:var(--gold); }
+html[dir="rtl"] .label{ font-family:'IBM Plex Sans Arabic',sans-serif; letter-spacing:0; }
+.reveal{ opacity:0; transform:translateY(18px); transition:opacity .9s ease, transform .9s ease; }
+.reveal.in{ opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce){ .reveal{ opacity:1; transform:none; transition:none; } }
+
+/* language toggling */
+html[data-lang="en"] .ar{ display:none; }
+html[data-lang="ar"] .en{ display:none; }
+
+/* nav */
+nav{ position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:rgba(11,11,13,0.72); backdrop-filter:blur(10px); border-bottom:1px solid transparent; transition:border-color .3s; }
+nav.scrolled{ border-color:var(--line); }
+nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+nav .mark{ font-family:'Cormorant Garamond',serif; font-size:1.3rem; letter-spacing:.08em; }
+html[dir="rtl"] nav .mark{ font-family:'IBM Plex Sans Arabic',serif; }
+nav ul{ list-style:none; display:flex; gap:34px; margin:0; padding:0; font-size:.85rem; letter-spacing:.05em; align-items:center; }
+nav a{ text-decoration:none; color:var(--gray); transition:color .25s; }
+nav a:hover{ color:var(--fg); }
+.langbtn{ background:none; border:1px solid var(--line); color:var(--gold); font-size:.75rem; letter-spacing:.1em; padding:6px 12px; cursor:pointer; border-radius:2px; }
+.navtoggle{ display:none; background:none; border:0; color:var(--fg); font-size:1.4rem; }
+@media (max-width:720px){
+  nav ul li:not(.langitem){ display:none; }
+  .navtoggle{ display:block; }
+  nav ul.open{ position:absolute; top:72px; left:0; right:0; flex-direction:column; align-items:stretch; gap:0; background:rgba(11,11,13,0.97); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:8px 0; }
+  nav ul.open li{ display:block; width:100%; }
+  nav ul.open li a, nav ul.open li .langbtn{ display:block; width:100%; padding:14px 28px; box-sizing:border-box; }
+}
+
+/* accessibility */
+.skip{ position:absolute; inset-inline-start:-999px; top:0; background:var(--gold); color:var(--black); padding:10px 16px; z-index:100; }
+.skip:focus{ inset-inline-start:12px; top:12px; }
+a:focus-visible, button:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+/* custom cursor (desktop only) */
+#cursor{ position:fixed; top:0; left:0; width:38px; height:38px; border:1px solid var(--gold); border-radius:50%; pointer-events:none; z-index:999; transform:translate(-999px,-999px); transition:width .2s,height .2s,background .2s; display:flex; align-items:center; justify-content:center; font-size:.6rem; letter-spacing:.08em; color:var(--gold); mix-blend-mode:difference; }
+#cursor.grow{ width:74px; height:74px; background:rgba(198,168,106,0.1); }
+@media (hover:none), (pointer:coarse){ #cursor{ display:none; } }
+
+/* hero */
+.hero{ min-height:92vh; display:flex; flex-direction:column; justify-content:center; padding:120px 0 60px; position:relative; isolation:isolate; }
+.hero-photo{ position:absolute; inset:0; z-index:-2; background-image:var(--hero-img, radial-gradient(circle at 62% 28%, #232326, #0b0b0d 72%)); background-size:cover; background-position:center; }
+.hero::after{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(11,11,13,.35), rgba(11,11,13,.55) 55%, rgba(11,11,13,.95)); }
+/* To use Karim's real photo: add inline style to <header class="hero" style="--hero-img:url('karim-portrait.jpg')"> */
+.hero .kicker{ font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--gold); font-size:1.1rem; margin-bottom:22px; }
+html[dir="rtl"] .hero .kicker{ font-family:'IBM Plex Sans Arabic',serif; font-style:normal; }
+.hero h1{ font-size:clamp(3rem,9vw,6.4rem); line-height:.98; }
+.hero .sub{ margin-top:26px; font-size:1.05rem; letter-spacing:.03em; color:var(--gray); }
+.hero .ctas{ margin-top:48px; display:flex; gap:20px; flex-wrap:wrap; }
+.btn{ display:inline-flex; align-items:center; gap:10px; padding:16px 30px; border:1px solid var(--line); text-decoration:none; font-size:.82rem; letter-spacing:.12em; color:var(--fg); transition:border-color .3s,color .3s; }
+.btn:hover{ border-color:var(--gold); color:var(--gold); }
+.btn.primary{ border-color:var(--gold); color:var(--gold); }
+.scrollhint{ position:absolute; bottom:24px; right:28px; width:1px; height:60px; background:linear-gradient(var(--gold),transparent); }
+html[dir="rtl"] .scrollhint{ right:auto; left:28px; }
+
+section{ padding:120px 0; border-bottom:1px solid var(--line); }
+.sechead{ margin-bottom:60px; max-width:640px; }
+.sechead h2{ font-size:clamp(2.2rem,5vw,3.4rem); margin-top:12px; line-height:1.05; }
+.sechead p{ margin-top:18px; font-size:1.02rem; }
+
+/* audio player */
+.reel{ border:1px solid var(--line); padding:34px; display:flex; align-items:center; gap:26px; }
+.reel .playbtn{ flex:none; width:58px; height:58px; border-radius:50%; border:1px solid var(--gold); background:none; color:var(--gold); font-size:1rem; cursor:pointer; }
+.reel .info{ flex:1; }
+.reel .info .t{ font-family:'Cormorant Garamond',serif; font-size:1.5rem; }
+html[dir="rtl"] .reel .info .t{ font-family:'IBM Plex Sans Arabic',serif; }
+.reel .info .d{ color:var(--gray); font-size:.85rem; margin-top:4px; }
+.reel audio{ width:100%; margin-top:14px; filter:invert(0.9) sepia(0.2) hue-rotate(190deg); }
+@media (max-width:640px){ .reel{ flex-direction:column; align-items:flex-start; } }
+
+.vcards{ margin-top:56px; display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+.vcard{ background:var(--charcoal); border:1px solid var(--line); border-radius:10px; padding:22px; transition:transform .25s ease, border-color .25s ease, background .25s ease; }
+.vcard:hover{ transform:translateY(-4px); border-color:var(--gold); background:#17171a; }
+.vcard .cat{ font-size:.72rem; letter-spacing:.12em; color:var(--gold); }
+.vcard .t{ font-family:'Cormorant Garamond',serif; font-size:1.3rem; margin-top:4px; margin-bottom:6px; }
+html[dir="rtl"] .vcard .t{ font-family:'IBM Plex Sans Arabic',serif; }
+.vcard audio{ width:100%; margin-top:10px; height:32px; }
+.vcard[hidden]{ display:none; }
+
+.showmore{ margin-top:34px; display:flex; justify-content:center; }
+.showmore button{ background:none; border:1px solid var(--line); color:var(--gold); font-size:.8rem; letter-spacing:.1em; padding:12px 28px; cursor:pointer; border-radius:2px; transition:border-color .25s,background .25s; }
+.showmore button:hover{ border-color:var(--gold); background:rgba(198,168,106,0.08); }
+
+.projvids{ margin-top:22px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.projvids .mediabox{ aspect-ratio:16/9; font-size:.75rem; }
+.projvids[hidden]{ display:none; }
+@media (max-width:640px){ .projvids{ grid-template-columns:1fr; } }
+
+/* video grid */
+.mediabox{ background:var(--charcoal); border:1px solid var(--line); aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; color:var(--gray); font-size:.85rem; text-align:center; overflow:hidden; position:relative; }
+.mediabox video, .mediabox iframe{ width:100%; height:100%; border:0; object-fit:cover; }
+.dgrid{ display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+.dgrid figcaption{ margin-top:14px; }
+.dgrid .t{ font-family:'Cormorant Garamond',serif; font-size:1.2rem; }
+html[dir="rtl"] .dgrid .t{ font-family:'IBM Plex Sans Arabic',serif; }
+.dgrid .m{ font-size:.8rem; color:var(--gold); letter-spacing:.05em; }
+@media (max-width:720px){ .dgrid{ grid-template-columns:1fr; } }
+
+/* editing editorial layout */
+.projects{ display:flex; flex-direction:column; gap:110px; }
+.project{ display:grid; grid-template-columns:1.2fr 1fr; gap:50px; align-items:center; }
+.project:nth-child(even){ direction:rtl; }
+.project:nth-child(even) > *{ direction:ltr; }
+html[dir="rtl"] .project:nth-child(even){ direction:ltr; }
+html[dir="rtl"] .project:nth-child(even) > *{ direction:rtl; }
+.project .num{ font-family:'Cormorant Garamond',serif; color:var(--gold); font-size:1rem; }
+.project h3{ font-size:2.2rem; margin-top:10px; }
+.project .role{ font-size:.85rem; color:var(--gold); letter-spacing:.08em; margin-top:8px; }
+.project p{ margin-top:16px; max-width:44ch; }
+@media (max-width:800px){ .project, .project:nth-child(even){ grid-template-columns:1fr; direction:ltr; } html[dir="rtl"] .project{ direction:rtl; } }
+
+/* services */
+.svc{ border-top:1px solid var(--line); }
+.svcrow{ border-bottom:1px solid var(--line); padding:26px 0; display:flex; align-items:baseline; gap:24px; }
+.svcrow .n{ font-family:'Cormorant Garamond',serif; color:var(--gold); font-size:1rem; width:34px; }
+.svcrow .t{ font-family:'Cormorant Garamond',serif; font-size:1.6rem; flex:1; }
+html[dir="rtl"] .svcrow .t{ font-family:'IBM Plex Sans Arabic',serif; }
+.svcrow .d{ font-size:.85rem; max-width:34ch; }
+@media (max-width:640px){ .svcrow{ flex-wrap:wrap; } .svcrow .d{ order:3; width:100%; margin-top:6px; } }
+
+/* about */
+.about{ display:grid; grid-template-columns:1fr 1.3fr; gap:56px; align-items:center; }
+.about .portrait{ aspect-ratio:4/5; background:var(--charcoal); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--gray); font-size:.85rem; }
+.about h2{ font-size:2.6rem; }
+.about p{ margin-top:20px; font-size:1.05rem; max-width:48ch; }
+.about .tags{ margin-top:24px; display:flex; gap:16px; flex-wrap:wrap; font-size:.78rem; color:var(--gold); letter-spacing:.06em; }
+.about .creds{ margin-top:34px; display:flex; flex-direction:column; gap:16px; border-top:1px solid var(--line); padding-top:26px; }
+.about .cv{ margin-top:34px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; border-top:1px solid var(--line); padding-top:26px; }
+.about .cv .ct{ font-family:'Cormorant Garamond',serif; font-size:1.1rem; margin-top:6px; }
+html[dir="rtl"] .about .cv .ct{ font-family:'IBM Plex Sans Arabic',serif; }
+.about .certs{ margin-top:34px; display:flex; flex-direction:column; gap:2px; border-top:1px solid var(--line); padding-top:26px; }
+.about .certs .label{ display:block; margin-bottom:14px; }
+.about .cert{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px 0; border-bottom:1px solid var(--line); }
+.about .cert:last-child{ border-bottom:0; }
+.about .cert .ct{ font-family:'Cormorant Garamond',serif; font-size:1.05rem; }
+html[dir="rtl"] .about .cert .ct{ font-family:'IBM Plex Sans Arabic',serif; }
+.about .cert .org{ font-size:.78rem; color:var(--gray); margin-top:3px; }
+.about .cert .yr{ font-size:.78rem; color:var(--gray); }
+.about .cert a.viewcert{ font-size:.75rem; letter-spacing:.08em; color:var(--gold); text-decoration:none; border-bottom:1px solid var(--gold); white-space:nowrap; }
+.about .cred{ display:flex; gap:14px; align-items:flex-start; }
+.about .cred .ci{ flex:none; width:8px; height:8px; margin-top:8px; border-radius:50%; background:var(--gold); }
+.about .cred .ct{ font-family:'Cormorant Garamond',serif; font-size:1.1rem; }
+html[dir="rtl"] .about .cred .ct{ font-family:'IBM Plex Sans Arabic',serif; }
+.about .cred p{ margin-top:4px; font-size:.88rem; }
+@media (max-width:720px){ .about{ grid-template-columns:1fr; } }
+
+/* process */
+.steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:30px; }
+.step .n{ font-family:'Cormorant Garamond',serif; color:var(--gold); font-size:1.4rem; }
+.step .t{ font-family:'Cormorant Garamond',serif; font-size:1.3rem; margin-top:10px; }
+html[dir="rtl"] .step .t{ font-family:'IBM Plex Sans Arabic',serif; }
+.step p{ margin-top:10px; font-size:.88rem; }
+@media (max-width:800px){ .steps{ grid-template-columns:1fr 1fr; } }
+@media (max-width:480px){ .steps{ grid-template-columns:1fr; } }
+
+/* contact */
+.contact{ text-align:center; padding:150px 0; }
+.contact h2{ font-size:clamp(2.6rem,7vw,4.6rem); line-height:1.05; }
+.contact .sub2{ font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--gold); font-size:1.4rem; margin-top:10px; }
+html[dir="rtl"] .contact .sub2{ font-family:'IBM Plex Sans Arabic',serif; font-style:normal; }
+.contact .btn{ margin-top:42px; }
+.clinks{ margin-top:40px; display:flex; justify-content:center; gap:30px; flex-wrap:wrap; font-size:.82rem; color:var(--gray); }
+.clinks a{ text-decoration:none; transition:color .25s; }
+.clinks a:hover{ color:var(--gold); }
+
+footer{ padding:50px 0; }
+footer .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+footer .mark{ font-family:'Cormorant Garamond',serif; font-size:1.2rem; }
+html[dir="rtl"] footer .mark{ font-family:'IBM Plex Sans Arabic',serif; }
+footer .tag{ font-size:.78rem; color:var(--gray); }
+footer .fl{ display:flex; gap:20px; font-size:.78rem; }
+footer .fl a{ text-decoration:none; color:var(--gray); }
+footer .copy{ width:100%; text-align:center; font-size:.72rem; color:var(--gray); margin-top:24px; opacity:.6; }
+
+/* ===== Mobile responsive hardening ===== */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+img, video, iframe, audio {
+  max-width: 100%;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1100px;
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .wrap {
+    width: 100%;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  nav .wrap {
+    height: 60px;
+  }
+
+  nav ul.open {
+    top: 60px;
+  }
+
+  .hero {
+    min-height: 100svh;
+    min-height: 100vh;
+    padding: 90px 0 70px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.7rem, 13vw, 4.5rem);
+    line-height: 1.02;
+    word-break: normal;
+  }
+
+  .hero .sub {
+    font-size: .95rem;
+    line-height: 1.7;
+    max-width: 100%;
+  }
+
+  .hero .ctas {
+    margin-top: 30px;
+    gap: 12px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero .ctas .btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .scrollhint {
+    display: none;
+  }
+
+  section {
+    padding: 76px 0;
+  }
+
+  .sechead {
+    margin-bottom: 38px;
+  }
+
+  .sechead h2 {
+    font-size: clamp(2rem, 10vw, 3rem);
+  }
+
+  .sechead p {
+    font-size: .95rem;
+  }
+
+  .reel {
+    width: 100%;
+    padding: 22px;
+    gap: 16px;
+  }
+
+  .reel .info {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .reel audio {
+    width: 100%;
+  }
+
+  .vcards {
+    margin-top: 36px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .vcard {
+    width: 100%;
+    padding: 18px;
+  }
+
+  .dgrid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .project,
+  .project:nth-child(even) {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    direction: ltr;
+  }
+
+  html[dir="rtl"] .project,
+  html[dir="rtl"] .project:nth-child(even) {
+    direction: rtl;
+  }
+
+  .project > * {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .project h3 {
+    font-size: 2rem;
+  }
+
+  .projvids {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  .projvids .mediabox {
+    width: 100%;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .about .portrait {
+    width: min(100%, 420px);
+    margin: 0 auto;
+  }
+
+  .about h2 {
+    font-size: 2.2rem;
+  }
+
+  .about p {
+    font-size: .95rem;
+  }
+
+  .svcrow {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 8px 12px;
+    align-items: start;
+    padding: 22px 0;
+  }
+
+  .svcrow .t {
+    font-size: 1.35rem;
+  }
+
+  .svcrow .d {
+    grid-column: 2;
+    width: 100%;
+    max-width: none;
+    margin-top: 2px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .contact {
+    padding: 90px 0;
+  }
+
+  .contact .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .clinks {
+    gap: 18px;
+  }
+
+  footer .wrap {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  footer .fl {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .wrap {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .hero h1 {
+    font-size: 2.55rem;
+  }
+
+  .btn {
+    padding: 14px 18px;
+    font-size: .76rem;
+  }
+}
+
+
+/* ===== RTL / responsive V3 =====
+   RTL changes text direction and typography only.
+   It must NEVER change the responsive breakpoint or turn desktop into mobile.
+*/
+html[dir="rtl"] body{
+  font-family:'IBM Plex Sans Arabic','Manrope',sans-serif;
+  direction:rtl;
+}
+
+/* Keep layout containers predictable in both directions */
+.wrap,
+section,
+header,
+footer,
+nav,
+.project,
+.about,
+.dgrid,
+.vcards,
+.projvids,
+.steps,
+.svc,
+.reel{
+  min-width:0;
+}
+
+.wrap{
+  width:100%;
+  max-width:1100px;
+  margin-inline:auto;
+}
+
+/* Desktop RTL: keep the same desktop grid geometry as English */
+html[dir="rtl"] .project{
+  direction:rtl;
+}
+html[dir="rtl"] .project:nth-child(even){
+  direction:ltr;
+}
+html[dir="rtl"] .project:nth-child(even) > *{
+  direction:rtl;
+}
+
+/* Arabic text must be allowed to wrap without affecting viewport width */
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] p,
+html[dir="rtl"] .t,
+html[dir="rtl"] .d,
+html[dir="rtl"] .role,
+html[dir="rtl"] .ct,
+html[dir="rtl"] .org{
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:break-word;
+  word-break:normal;
+}
+
+/* Mobile rules are based ONLY on the actual viewport width. */
+@media (max-width:720px){
+  html,
+  body{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    overflow-x:hidden;
+  }
+
+  .wrap{
+    width:100%;
+    max-width:none;
+    padding-left:18px;
+    padding-right:18px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  html[dir="rtl"] .wrap{
+    padding-left:18px;
+    padding-right:18px;
+  }
+
+  nav .wrap{
+    height:60px;
+  }
+
+  nav ul.open{
+    top:60px;
+  }
+
+  .hero{
+    min-height:100svh;
+    min-height:100vh;
+  }
+
+  .hero .wrap,
+  section > .wrap,
+  footer > .wrap{
+    width:100%;
+    max-width:none;
+  }
+
+  .hero h1,
+  .hero .sub,
+  .hero .kicker{
+    max-width:100%;
+  }
+
+  .hero .ctas{
+    width:100%;
+    max-width:100%;
+  }
+
+  .hero .ctas .btn{
+    width:100%;
+    max-width:100%;
+    box-sizing:border-box;
+  }
+
+  .reel,
+  .vcard,
+  .project > *,
+  .about > *,
+  figure{
+    min-width:0;
+    max-width:100%;
+  }
+
+  .reel{
+    width:100%;
+  }
+
+  .reel .info{
+    width:100%;
+    min-width:0;
+  }
+
+  .project,
+  .project:nth-child(even),
+  html[dir="rtl"] .project,
+  html[dir="rtl"] .project:nth-child(even){
+    grid-template-columns:minmax(0,1fr);
+    direction:rtl;
+  }
+
+  .project > *{
+    width:100%;
+  }
+
+  .about{
+    grid-template-columns:minmax(0,1fr);
+  }
+
+  .dgrid,
+  .vcards,
+  .projvids,
+  .steps{
+    width:100%;
+    max-width:100%;
+  }
+
+  .svcrow{
+    width:100%;
+    min-width:0;
+  }
+
+  .mediabox,
+  .mediabox video,
+  .mediabox iframe,
+  audio{
+    max-width:100%;
+  }
+
+  footer .wrap{
+    width:100%;
+    max-width:none;
+  }
+}
+
+@media (max-width:380px){
+  .wrap,
+  html[dir="rtl"] .wrap{
+    padding-left:14px;
+    padding-right:14px;
+  }
+}
+
+/* Prevent Arabic numerals/URLs/long labels from creating a wider inline box */
+html[dir="rtl"] .label,
+html[dir="rtl"] .role,
+html[dir="rtl"] .yr,
+html[dir="rtl"] .viewcert,
+html[dir="rtl"] .tag,
+html[dir="rtl"] .fl,
+html[dir="rtl"] .clinks{
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+
+
+/* ===== Voice Halo Hero — canvas, no images ===== */
+.wave-hero{
+  position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 52%,black 40%,transparent 82%);
+  mask-image:radial-gradient(ellipse at 50% 52%,black 40%,transparent 82%);
+}
+.wave-hero canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+
+/* ===== Contact cards ===== */
+.ccards{ margin:56px auto 0; display:grid; grid-template-columns:repeat(3,1fr); gap:18px; max-width:920px; }
+.ccard{ position:relative; display:flex; flex-direction:column; align-items:center; gap:14px; padding:34px 18px 28px;
+  border:1px solid var(--line); background:var(--charcoal); border-radius:14px; text-decoration:none; color:var(--fg);
+  overflow:hidden; transition:transform .3s ease,border-color .3s ease,background .3s ease; }
+.ccard::before{ content:""; position:absolute; inset:0; background:radial-gradient(circle at 50% 0%,rgba(198,168,106,.16),transparent 65%); opacity:0; transition:opacity .3s; }
+.ccard:hover,.ccard:focus-visible{ transform:translateY(-6px); border-color:var(--gold); background:#17171a; }
+.ccard:hover::before{ opacity:1; }
+.ccard .ic{ position:relative; width:64px; height:64px; border-radius:50%; border:1px solid var(--gold); color:var(--gold);
+  display:flex; align-items:center; justify-content:center; transition:background .3s,color .3s,transform .3s; }
+.ccard .ic svg{ width:28px; height:28px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.ccard:hover .ic{ background:var(--gold); color:var(--black); transform:scale(1.08); }
+.ccard .n{ position:relative; font-size:1.05rem; letter-spacing:.04em; }
+.ccard .h{ position:relative; font-size:.78rem; color:var(--gray); direction:ltr; unicode-bidi:isolate; overflow-wrap:anywhere; text-align:center; }
+.ccard .go{ position:absolute; top:14px; inset-inline-end:16px; color:var(--gold); font-size:1rem; opacity:.55; transition:opacity .3s,transform .3s; }
+.ccard:hover .go{ opacity:1; transform:translate(2px,-2px); }
+@media (max-width:720px){ .ccards{ grid-template-columns:1fr; gap:14px; margin-top:40px; } .ccard{ flex-direction:row; text-align:start; padding:20px 22px; gap:18px; } .ccard .go{ top:50%; transform:translateY(-50%); } .ccard:hover .go{ transform:translateY(-50%); } .ccard .tx{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; } .ccard .h{ text-align:start; } .ccard .ic{ width:54px; height:54px; flex:none; } }
+
+/* ===== v2 upgrades ===== */
+.trust{ border-bottom:1px solid var(--line); background:var(--charcoal); }
+.trustin{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; padding-top:28px; padding-bottom:28px; }
+.trust .st{ display:flex; flex-direction:column; gap:4px; }
+.trust b{ font-family:'Cormorant Garamond',serif; font-size:2rem; color:var(--gold); font-weight:600; line-height:1; }
+.trust .st>span{ font-size:.78rem; color:var(--gray); letter-spacing:.04em; }
+@media (max-width:720px){ .trustin{ grid-template-columns:1fr 1fr; } }
+.navcta{ color:var(--black)!important; background:var(--gold); padding:8px 14px; border-radius:2px; font-weight:500; }
+.navcta:hover{ filter:brightness(1.1); }
+@media (max-width:720px){ nav ul li.hirelink{ display:none; } nav ul.open li.hirelink{ display:block; } }
+.btn.primary{ background:var(--gold)!important; color:var(--black)!important; }
+.btn.primary:hover{ background:transparent!important; color:var(--gold)!important; }
+.btn.primary:hover{ background:transparent; color:var(--gold); }
+section{ padding:96px 0; }
+/* media shells: always visible as media, with loader */
+.mediabox{ background:radial-gradient(circle at 50% 45%,#1d1d21,#111113 70%); border-radius:10px; }
+.mediabox::before{ content:""; position:absolute; width:62px; height:62px; border-radius:50%; border:1px solid var(--gold); background:rgba(11,11,13,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23C6A86A'/%3E%3C/svg%3E") center/26px no-repeat; pointer-events:none; z-index:1; transition:opacity .3s, transform .3s; }
+.mediabox.ready::before, .mediabox.playing::before{ opacity:0; transform:scale(.8); }
+.mediabox:not(.ready)::after{ content:""; position:absolute; inset:0; background:linear-gradient(100deg,transparent 30%,rgba(198,168,106,.07) 50%,transparent 70%); background-size:200% 100%; animation:shim 1.6s linear infinite; pointer-events:none; }
+@keyframes shim{ to{ background-position:-200% 0; } }
+.mbadge{ position:absolute; top:10px; inset-inline-start:10px; z-index:2; font-size:.65rem; letter-spacing:.1em; color:var(--gold); background:rgba(11,11,13,.75); border:1px solid rgba(198,168,106,.35); padding:4px 8px; border-radius:20px; pointer-events:none; transition:opacity .3s; }
+.mediabox.playing .mbadge{ opacity:0; }
+.mload{ position:absolute; width:34px; height:34px; border-radius:50%; border:2px solid rgba(198,168,106,.25); border-top-color:var(--gold); animation:spin .8s linear infinite; z-index:2; opacity:0; pointer-events:none; }
+.mediabox.loading .mload{ opacity:1; }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+.mediabox video{ position:relative; z-index:0; background:transparent; }
+/* audio cards */
+.vcard{ position:relative; }
+.vcard::after{ content:"🎧"; position:absolute; top:18px; inset-inline-end:18px; font-size:1rem; opacity:.6; }
+.vcard.playing{ border-color:var(--gold); box-shadow:0 0 0 1px var(--gold), 0 20px 40px -20px rgba(198,168,106,.4); }
+.vcard.playing::after{ content:""; width:18px; height:14px; opacity:1; background:linear-gradient(var(--gold),var(--gold)) 0 100%/3px 40% no-repeat,linear-gradient(var(--gold),var(--gold)) 5px 100%/3px 90% no-repeat,linear-gradient(var(--gold),var(--gold)) 10px 100%/3px 60% no-repeat,linear-gradient(var(--gold),var(--gold)) 15px 100%/3px 80% no-repeat; animation:eq .7s ease-in-out infinite alternate; }
+@keyframes eq{ to{ filter:hue-rotate(0); transform:scaleY(.6); } }
+.vcard audio, .reel audio{ min-height:40px; }
+.reel{ border-radius:12px; background:linear-gradient(135deg,rgba(198,168,106,.10),transparent 60%); border-color:rgba(198,168,106,.4); }
+.reel .playbtn{ width:68px; height:68px; background:var(--gold); color:var(--black); font-size:1.2rem; box-shadow:0 0 0 0 rgba(198,168,106,.5); animation:pulse 2.2s infinite; }
+.reel.playing .playbtn{ animation:none; }
+@keyframes pulse{ 70%{ box-shadow:0 0 0 18px rgba(198,168,106,0); } 100%{ box-shadow:0 0 0 0 rgba(198,168,106,0); } }
+/* floating whatsapp */
+.fab{ position:fixed; bottom:calc(18px + env(safe-area-inset-bottom,0px)); inset-inline-end:18px; z-index:50; display:flex; align-items:center; gap:8px; background:var(--gold); color:var(--black); text-decoration:none; font-size:.85rem; font-weight:500; padding:12px 18px; border-radius:40px; box-shadow:0 12px 30px -10px rgba(0,0,0,.6); transform:translateY(120px); transition:transform .4s ease; }
+.fab.show{ transform:none; }
+.fab svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; }
+@media (prefers-reduced-motion:reduce){ .reel .playbtn,.mediabox::after,.mload{ animation:none; } }
+
+/* motion graphics section */
+.motion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;}
+.motion-card{background:var(--charcoal);border:1px solid var(--line);padding:14px;border-radius:10px;transition:border-color .25s,transform .25s;}
+.motion-card:hover{border-color:var(--gold);transform:translateY(-3px);}
+.motion-card .mediabox{aspect-ratio:9/16;max-width:100%;background:#09090b;border-radius:6px;}
+.motion-card .motion-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;margin-top:13px;}
+html[dir="rtl"] .motion-card .motion-title{font-family:'IBM Plex Sans Arabic',serif;}
+.motion-card .motion-meta{font-size:.78rem;color:var(--gray);margin-top:4px;}
+@media(max-width:640px){.motion-grid{grid-template-columns:1fr 1fr;gap:10px;}.motion-card{padding:9px;}.motion-card .motion-title{font-size:1rem;}}
+@media(max-width:380px){.motion-grid{grid-template-columns:1fr;}}
+
+
+/* Shareable portfolio quick links */
+.quicklinks-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.quicklink-card{border:1px solid var(--line);background:var(--charcoal);padding:20px;border-radius:10px;display:flex;flex-direction:column;gap:10px;min-width:0;transition:border-color .25s,transform .25s}
+.quicklink-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.quicklink-card .ql-kicker{font-size:.68rem;letter-spacing:.13em;color:var(--gold)}
+.quicklink-card h3{font-size:1.12rem;font-weight:500;margin:0}
+.quicklink-card p{font-size:.82rem;color:var(--gray);line-height:1.7;margin:0;min-height:42px}
+.quicklink-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.quicklink-actions a,.quicklink-actions button{border:1px solid var(--line);background:transparent;color:var(--cream,var(--white));padding:9px 12px;border-radius:5px;font:inherit;font-size:.75rem;text-decoration:none;cursor:pointer;transition:all .2s}
+.quicklink-actions a:hover,.quicklink-actions button:hover{border-color:var(--gold);color:var(--gold)}
+.quicklink-actions button{background:var(--gold);color:#111;border-color:var(--gold)}
+.quicklink-actions button:hover{background:transparent;color:var(--gold)}
+.quicklinks-note{font-size:.78rem;color:var(--gray);margin-top:18px;line-height:1.8}
+@media(max-width:760px){.quicklinks-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.quicklink-card{padding:14px}}
+@media(max-width:420px){.quicklinks-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#voice"><span class="en">Skip to content</span><span class="ar">تخطَّ إلى المحتوى</span></a>
+<div id="cursor" aria-hidden="true"></div>
+
+<nav id="nav"><div class="wrap">
+  <div class="mark"><span class="en">KARIM</span><span class="ar">كريم</span></div>
+  <ul>
+    <li><a href="#voice"><span class="en">VOICE</span><span class="ar">الصوت</span></a></li>
+    <li><a href="#dubbing"><span class="en">DUBBING</span><span class="ar">الدبلجة</span></a></li>
+    <li><a href="#editing"><span class="en">EDITING</span><span class="ar">المونتاج</span></a></li>
+    <li><a href="#motion"><span class="en">MOTION</span><span class="ar">موشن جرافيك</span></a></li>
+    <li><a href="#portfolio-links"><span class="en">QUICK LINKS</span><span class="ar">روابط الأعمال</span></a></li>
+    <li><a href="#about"><span class="en">ABOUT</span><span class="ar">نبذة</span></a></li>
+    <li><a href="#contact"><span class="en">CONTACT</span><span class="ar">تواصل</span></a></li>
+    <li class="hirelink"><a class="navcta" href="#contact"><span class="en">HIRE ME</span><span class="ar">اطلبني</span></a></li>
+    <li class="langitem"><button class="langbtn" id="langBtn">AR / EN</button></li>
+  </ul>
+  <button class="navtoggle" aria-label="menu" aria-expanded="false">☰</button>
+</div></nav>
+
+<header class="hero"><div class="wave-hero" aria-hidden="true"><canvas id="heroCanvas"></canvas></div><div class="hero-photo" role="img" aria-label="Karim, voice over artist — cinematic portrait"></div><div class="wrap">
+  <div class="kicker">
+    <span class="en">A portfolio that should be heard, not only seen.</span>
+    <span class="ar">معرض أعمال يُسمع، لا يُشاهَد فقط.</span>
+  </div>
+  <h1>
+    <span class="en">I GIVE IDEAS<br>A VOICE.</span>
+    <span class="ar">أمنح الأفكار<br>صوتاً.</span>
+  </h1>
+  <p class="sub">
+    <span class="en">Voice Over · Dubbing · Video Editing · Motion Graphics · Content Writing</span>
+    <span class="ar">تعليق صوتي · دبلجة · مونتاج فيديو · موشن جرافيك · كتابة محتوى</span>
+  </p>
+  <div class="ctas">
+    <a class="btn primary" href="#voice"><span class="en">PLAY MY VOICE →</span><span class="ar">استمع لصوتي ←</span></a>
+    <a class="btn" href="#editing"><span class="en">VIEW SELECTED WORK →</span><span class="ar">شاهد أعمالي المختارة ←</span></a>
+  </div>
+  <div class="ctas" style="margin-top:16px;">
+    <a class="btn" href="https://wa.me/970569471100" target="_blank" rel="noopener"><span class="en">BOOK A VOICE · WHATSAPP</span><span class="ar">احجز صوتك · واتساب</span></a>
+  </div>
+  <div class="scrollhint"></div>
+</div></header>
+<div class="trust"><div class="wrap trustin">
+  <div class="st"><b>150+</b><span><span class="en">teams competed — we were selected</span><span class="ar">فريق تنافسوا — واختير فريقنا</span></span></div>
+  <div class="st"><b>9</b><span><span class="en">voice styles</span><span class="ar">أنماط صوتية</span></span></div>
+  <div class="st"><b>18+</b><span><span class="en">produced videos</span><span class="ar">فيديو منتج</span></span></div>
+  <div class="st"><b>AI</b><span><span class="en">powered workflow</span><span class="ar">أدوات ذكاء اصطناعي</span></span></div>
+</div></div>
+
+
+<section id="voice"><div class="wrap">
+  <div class="sechead reveal">
+    <span class="label"><span class="en">01 / VOICE</span><span class="ar">٠١ / الصوت</span></span>
+    <h2><span class="en">Hear the voice.</span><span class="ar">استمع للصوت.</span></h2>
+    <p><span class="en">From documentary narration to advertising and storytelling, every voice is shaped around the story it needs to tell.</span>
+    <span class="ar">من السرد الوثائقي إلى الإعلان والقصص، كل صوت يُصاغ حسب القصة التي يرويها.</span></p>
+  </div>
+
+  <div class="reel reveal">
+    <button class="playbtn" aria-label="play">▶</button>
+    <div class="info">
+      <div class="t"><span class="en">Master Showreel</span><span class="ar">عينة صوتية شاملة</span></div>
+      <div class="d"><span class="en">Featured showcase</span><span class="ar">العينة الرئيسية</span></div>
+      <audio controls preload="metadata" src="audio/reel-main.mp3"></audio>
+    </div>
+  </div>
+
+  <div class="vcards reveal">
+    <div class="vcard"><div class="cat"><span class="en">DOCUMENTARY</span><span class="ar">وثائقي</span></div><div class="t"><span class="en">Deep cinematic narration</span><span class="ar">سرد سينمائي عميق</span></div><audio controls preload="metadata" src="audio/documentary.mp3"></audio></div>
+    <div class="vcard"><div class="cat"><span class="en">COMMERCIAL</span><span class="ar">إعلاني</span></div><div class="t"><span class="en">Energetic advertising performance</span><span class="ar">أداء إعلاني حيوي</span></div><audio controls preload="metadata" src="audio/commercial.mp3"></audio></div>
+    <div class="vcard"><div class="cat"><span class="en">STORYTELLING</span><span class="ar">سرد قصصي</span></div><div class="t"><span class="en">Emotional narrative performance</span><span class="ar">أداء سردي عاطفي</span></div><audio controls preload="metadata" src="audio/storytelling.mp3"></audio></div>
+    <div class="vcard"><div class="cat"><span class="en">NARRATION</span><span class="ar">سرد</span></div><div class="t"><span class="en">Measured, informative tone</span><span class="ar">نبرة هادئة وإخبارية</span></div><audio controls preload="metadata" src="audio/narration.mp3"></audio></div>
+    <div class="vcard"><div class="cat"><span class="en">SOCIAL MEDIA</span><span class="ar">سوشال ميديا</span></div><div class="t"><span class="en">Short-form, conversational</span><span class="ar">محتوى قصير وودود</span></div><audio controls preload="metadata" src="audio/social-media.mp3"></audio></div>
+    <div class="vcard"><div class="cat"><span class="en">IVR / AUTO REPLY</span><span class="ar">رد آلي</span></div><div class="t"><span class="en">Automated phone response</span><span class="ar">رسائل الرد الآلي على المكالمات</span></div><audio controls preload="metadata" src="audio/ivr-auto-reply.mp3"></audio></div>
+    <div class="vcard" data-extra="voice" hidden><div class="cat"><span class="en">POETRY</span><span class="ar">شعر</span></div><div class="t"><span class="en">Poetic recitation</span><span class="ar">إلقاء شعري</span></div><audio controls preload="metadata" src="audio/poetry.mp3"></audio></div>
+    <div class="vcard" data-extra="voice" hidden><div class="cat"><span class="en">CALM AD</span><span class="ar">إعلان هادئ</span></div><div class="t"><span class="en">Calm, gentle advertisement</span><span class="ar">إعلان بنبرة هادئة ولطيفة</span></div><audio controls preload="metadata" src="audio/calm-ad.mp3"></audio></div>
+  </div>
+  <div class="showmore"><button type="button" data-showmore="voice" aria-expanded="false"><span class="more"><span class="en">SHOW MORE →</span><span class="ar">مشاهدة المزيد ←</span></span><span class="less" hidden><span class="en">SHOW LESS ←</span><span class="ar">مشاهدة أقل ←</span></span></button></div>
+</div></section>
+
+<section id="dubbing"><div class="wrap">
+  <div class="sechead reveal">
+    <span class="label"><span class="en">02 / DUBBING</span><span class="ar">٠٢ / الدبلجة</span></span>
+    <h2><span class="en">Dubbing &amp; Voice Acting.</span><span class="ar">الدبلجة والتمثيل الصوتي.</span></h2>
+    <p><span class="en">More than a voice. A character — performance, emotion, timing and expression.</span>
+    <span class="ar">أكثر من مجرد صوت. شخصية — أداء وانفعال وتوقيت وتعبير.</span></p>
+  </div>
+  <div class="dgrid reveal">
+    <figure>
+      <div class="mediabox"><video controls playsinline preload="none" data-src="videos/dubbing-01.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+      <figcaption><div class="m"><span class="en">ARABIC · CHARACTER PERFORMANCE</span><span class="ar">عربي · أداء شخصية</span></div><div class="t"><span class="en">Character Dubbing 01</span><span class="ar">دبلجة شخصية ٠١</span></div></figcaption>
+    </figure>
+    <figure>
+      <div class="mediabox"><video controls playsinline preload="none" data-src="videos/dubbing-02.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+      <figcaption><div class="m"><span class="en">ARABIC · CHARACTER PERFORMANCE</span><span class="ar">عربي · أداء شخصية</span></div><div class="t"><span class="en">Character Dubbing 02</span><span class="ar">دبلجة شخصية ٠٢</span></div></figcaption>
+    </figure>
+    <figure data-extra="dubbing" hidden>
+      <div class="mediabox"><video controls playsinline preload="none" data-src="videos/dubbing-03.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+      <figcaption><div class="m"><span class="en">ARABIC · CHARACTER PERFORMANCE</span><span class="ar">عربي · أداء شخصية</span></div><div class="t"><span class="en">Character Dubbing 03</span><span class="ar">دبلجة شخصية ٠٣</span></div></figcaption>
+    </figure>
+    <figure data-extra="dubbing" hidden>
+      <div class="mediabox"><video controls playsinline preload="none" data-src="videos/dubbing-04.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+      <figcaption><div class="m"><span class="en">ARABIC · CHARACTER PERFORMANCE</span><span class="ar">عربي · أداء شخصية</span></div><div class="t"><span class="en">Character Dubbing 04</span><span class="ar">دبلجة شخصية ٠٤</span></div></figcaption>
+    </figure>
+  </div>
+  <div class="showmore"><button type="button" data-showmore="dubbing" aria-expanded="false"><span class="more"><span class="en">SHOW MORE →</span><span class="ar">مشاهدة المزيد ←</span></span><span class="less" hidden><span class="en">SHOW LESS ←</span><span class="ar">مشاهدة أقل ←</span></span></button></div>
+</div></section>
+
+<section id="editing"><div class="wrap">
+  <div class="sechead reveal">
+    <span class="label"><span class="en">03 / EDITING</span><span class="ar">٠٣ / المونتاج</span></span>
+    <h2><span class="en">Video Editing &amp; Production.</span><span class="ar">المونتاج وصناعة الفيديو.</span></h2>
+    <p><span class="en">Turning ideas, stories and raw footage into visual experiences.</span>
+    <span class="ar">تحويل الأفكار والقصص واللقطات الخام إلى تجربة بصرية.</span></p>
+  </div>
+  <div class="projects">
+    <div class="project reveal">
+      <div class="mediabox"><video controls playsinline preload="none" data-src="videos/sard-preview.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+      <div><div class="num">01</div><h3><span class="en">SARD</span><span class="ar">سرد</span></h3>
+      <div class="role"><span class="en">Podcast · Storytelling · Production</span><span class="ar">بودكاست · سرد قصصي · إنتاج</span></div>
+      <p><span class="en">A case study in more than editing — storytelling, production and creative direction working together.</span>
+      <span class="ar">دراسة حالة أبعد من المونتاج — سرد وإنتاج وإخراج إبداعي مجتمعين.</span></p>
+      <p style="margin-top:10px;"><span class="en">During my participation in a fellowship for podcast production.</span>
+      <span class="ar">خلال مشاركتي في منحة لصناعة البودكاست.</span></p>
+      <div class="projvids">
+        <div class="mediabox"><video controls playsinline preload="none" data-src="videos/sard-01.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+        <div class="mediabox"><video controls playsinline preload="none" data-src="videos/sard-02.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+        <div class="mediabox"><video controls playsinline preload="none" data-src="videos/sard-03.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+        <div class="mediabox"><video controls playsinline preload="none" data-src="videos/sard-04.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+      </div></div>
+    </div>
+    <div class="project reveal">
+      <div class="mediabox"><video controls playsinline preload="none" data-src="videos/yhmf-preview.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+      <div><div class="num">02</div><h3><span class="en">YHMF Institution</span><span class="ar">مؤسسة صناع الأمل الشبابي</span></h3>
+      <div class="role"><span class="en">Social Media · Video Editing</span><span class="ar">سوشال ميديا · مونتاج فيديو</span></div>
+      <p><span class="en">During my volunteering with the Sonaa Al-Amal Al-Shababi Foundation — these videos are from my own editing and scriptwriting.</span>
+      <span class="ar">خلال تطوعي في مؤسسة صناع الأمل الشبابي — هاي الفيديوهات من مونتاجي وكتابة السكربت الخاص فيها.</span></p>
+      <div class="projvids" id="yhmfVids">
+        <div class="mediabox"><video controls playsinline preload="none" data-src="videos/yhmf-01.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+        <div class="mediabox"><video controls playsinline preload="none" data-src="videos/yhmf-02.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+        <div class="mediabox" data-extra="yhmf" hidden><video controls playsinline preload="none" data-src="videos/yhmf-03.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+        <div class="mediabox" data-extra="yhmf" hidden><video controls playsinline preload="none" data-src="videos/yhmf-04.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+      </div>
+      <div class="showmore"><button type="button" data-showmore="yhmf" aria-expanded="false"><span class="more"><span class="en">SHOW MORE →</span><span class="ar">مشاهدة المزيد ←</span></span><span class="less" hidden><span class="en">SHOW LESS ←</span><span class="ar">مشاهدة أقل ←</span></span></button></div></div>
+    </div>
+    <div class="project reveal">
+      <div class="mediabox"><video controls playsinline preload="none" data-src="videos/engineering-preview.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+      <div><div class="num">03</div><h3>Engineering Club</h3>
+      <div class="role"><span class="en">Social Media · Video Editing</span><span class="ar">سوشال ميديا · مونتاج فيديو</span></div>
+      <p><span class="en">Videos created for the Engineering Club at the Islamic University.</span>
+      <span class="ar">فيديوهات لصالح النادي الهندسي في الجامعة الإسلامية.</span></p>
+      <div class="projvids">
+        <div class="mediabox"><video controls playsinline preload="none" data-src="videos/engineering-01.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+        <div class="mediabox"><video controls playsinline preload="none" data-src="videos/engineering-02.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="showmore"><button type="button" data-showmore="editing" aria-expanded="false"><span class="more"><span class="en">SHOW MORE →</span><span class="ar">مشاهدة المزيد ←</span></span><span class="less" hidden><span class="en">SHOW LESS ←</span><span class="ar">مشاهدة أقل ←</span></span></button></div>
+  <div class="projects" id="editingExtra" style="margin-top:110px;" hidden>
+    <div class="project reveal in" data-extra="editing">
+      <div class="mediabox"><video controls playsinline preload="none" data-src="videos/extra-preview.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+      <div><div class="num">04</div><h3><span class="en">More Editing Work</span><span class="ar">أعمال مونتاج إضافية</span></h3>
+      <div class="role"><span class="en">Social Media · Video Editing</span><span class="ar">سوشال ميديا · مونتاج فيديو</span></div>
+      <p><span class="en">Additional edited pieces from recent projects.</span>
+      <span class="ar">أعمال مونتاج إضافية من مشاريع حديثة.</span></p>
+      <div class="projvids">
+        <div class="mediabox"><video controls playsinline preload="none" data-src="videos/extra-01.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+        <div class="mediabox"><video controls playsinline preload="none" data-src="videos/ai-product-ad.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+      </div></div>
+    </div>
+  </div>
+</div></section>
+
+
+<section id="motion"><div class="wrap">
+  <div class="sechead reveal">
+    <span class="label"><span class="en">04 / MOTION GRAPHICS</span><span class="ar">٠٤ / موشن جرافيك</span></span>
+    <h2><span class="en">Motion Graphics.</span><span class="ar">موشن جرافيك.</span></h2>
+    <p><span class="en">Selected motion design and animated visual projects.</span>
+    <span class="ar">مجموعة مختارة من أعمال الموشن جرافيك والتصميم الحركي.</span></p>
+  </div>
+  <div class="motion-grid reveal">
+    <article class="motion-card">
+      <div class="mediabox"><video controls playsinline preload="none" data-src="videos/motion-01.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+      <div class="motion-title"><span class="en">Motion Graphics 01</span><span class="ar">موشن جرافيك ٠١</span></div>
+      <div class="motion-meta"><span class="en">Motion Design</span><span class="ar">تصميم حركي</span></div>
+    </article>
+    <article class="motion-card">
+      <div class="mediabox"><video controls playsinline preload="none" data-src="videos/motion-02.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+      <div class="motion-title"><span class="en">Motion Graphics 02</span><span class="ar">موشن جرافيك ٠٢</span></div>
+      <div class="motion-meta"><span class="en">Motion Design</span><span class="ar">تصميم حركي</span></div>
+    </article>
+    <article class="motion-card">
+      <div class="mediabox"><video controls playsinline preload="none" data-src="videos/motion-03.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+      <div class="motion-title"><span class="en">Motion Graphics 03</span><span class="ar">موشن جرافيك ٠٣</span></div>
+      <div class="motion-meta"><span class="en">Motion Design</span><span class="ar">تصميم حركي</span></div>
+    </article>
+    <article class="motion-card">
+      <div class="mediabox"><video controls playsinline preload="none" data-src="videos/motion-04.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+      <div class="motion-title"><span class="en">Motion Graphics 04</span><span class="ar">موشن جرافيك ٠٤</span></div>
+      <div class="motion-meta"><span class="en">Motion Design</span><span class="ar">تصميم حركي</span></div>
+    </article>
+    <article class="motion-card">
+      <div class="mediabox"><video controls playsinline preload="none" data-src="videos/motion-05.mp4"></video><span class="mbadge" aria-hidden="true">▶ <span class="en">VIDEO</span><span class="ar">فيديو</span></span><span class="mload" aria-hidden="true"></span></div>
+      <div class="motion-title"><span class="en">Motion Graphics 05</span><span class="ar">موشن جرافيك ٠٥</span></div>
+      <div class="motion-meta"><span class="en">Motion Design</span><span class="ar">تصميم حركي</span></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap about reveal">
+  <div class="portrait"><img src="images/karim.jpg" alt="Karim" loading="lazy" decoding="async" width="800" height="1000" style="width:100%;height:100%;object-fit:cover;"></div>
+  <div>
+    <span class="label"><span class="en">ABOUT ME</span><span class="ar">من أنا</span></span>
+    <h2><span class="en">I'm Karim Al-Gharbawi.</span><span class="ar">أنا كريم الغرباوي.</span></h2>
+    <p><span class="en">A visual and audio content creator, and a multimedia student at Al-Aqsa University. I work across voice-over, video editing and content writing, always aiming to turn an idea into a complete audio-visual experience that leaves an impression on the audience.</span>
+    <span class="ar">صانع محتوى مرئي وصوتي، وطالب وسائط متعددة في جامعة الأقصى. أعمل في مجالات التعليق الصوتي، المونتاج، وكتابة المحتوى، وأسعى دوماً لتحويل الفكرة إلى تجربة بصرية وصوتية متكاملة تترك أثراً لدى المتابع.</span></p>
+    <p style="margin-top:16px;"><span class="en">I don't stop at producing audio or editing scenes — I combine a deep understanding of audience psychology and social-platform behavior with the use of AI tools to raise production quality and speed up delivery.</span>
+    <span class="ar">لا أكتفي بإنتاج الصوت أو تعديل المشاهد فحسب، بل أدمج بين الفهم العميق لسيكولوجية الجماهير وسلوك المتابع على منصات التواصل، وبين توظيف أدوات الذكاء الاصطناعي (AI Tools) لتطوير جودة الإنتاج وسرعة التنفيذ.</span></p>
+    <div class="tags"><span class="en">BASED IN PALESTINE · VOICE · VISUALS · WORDS</span><span class="ar">من فلسطين · صوت · صورة · كلمة</span></div>
+
+    <div class="creds" id="certificates">
+      <span class="label"><span class="en">HIGHLIGHTS &amp; CREDENTIALS</span><span class="ar">أبرز محطاتي ومهاراتي</span></span>
+      <div class="cred"><div class="ci"></div><div>
+        <div class="ct"><span class="en">Founding &amp; Creative Competition</span><span class="ar">تأسيس ومنافسة إبداعية</span></div>
+        <p><span class="en">Formed a team around a podcast idea and went through competitive trials against more than 150 teams — our idea was selected to join the SARD center for podcast training and production.</span>
+        <span class="ar">شكّلتُ فريقاً حول فكرة بودكاست وخضنا تصفيات تنافسية أمام أكثر من ١٥٠ فريقاً، واختير فريقنا للانضمام لمركز (سرد) لمرحلة التعلم وإنتاج البودكاست.</span></p>
+      </div></div>
+      <div class="cred"><div class="ci"></div><div>
+        <div class="ct"><span class="en">Volunteering &amp; Field Production</span><span class="ar">التطوع والإنتاج الميداني</span></div>
+        <p><span class="en">Hands-on experience in scriptwriting and video editing, including a 3-month volunteering period with the Sonaa Al-Amal Al-Shababi Foundation.</span>
+        <span class="ar">خبرة عملية في كتابة النصوص والمونتاج، من ضمنها فترة تطوع لثلاثة أشهر مع مؤسسة صناع الأمل الشبابي.</span></p>
+      </div></div>
+      <div class="cred"><div class="ci"></div><div>
+        <div class="ct"><span class="en">Soft Skills</span><span class="ar">المهارات الناعمة</span></div>
+        <p><span class="en">Leading media teams and coordinating projects, resolving technical issues during production, and keeping the workflow on pace between team members.</span>
+        <span class="ar">قيادة الفرق الإعلامية وتنسيق المشاريع، حل المشكلات الفنية أثناء الإنتاج، وضبط إيقاع العمل بين أعضاء الفريق.</span></p>
+      </div></div>
+      <div class="cred"><div class="ci"></div><div>
+        <div class="ct"><span class="en">Hard Skills</span><span class="ar">المهارات التقنية</span></div>
+        <p><span class="en">Crafting visual pacing (video editing), copywriting &amp; scriptwriting, and analyzing platform algorithms.</span>
+        <span class="ar">هندسة وصنع الإيقاع البصري (مونتاج الفيديو)، هندسة النصوص (كتابة وسكربت)، وتحليل خوارزميات المنصات.</span></p>
+      </div></div>
+    </div>
+
+    <!-- CV: replace the href below with the path to your uploaded CV PDF -->
+    <div class="cv">
+      <div>
+        <span class="label"><span class="en">CV</span><span class="ar">السيرة الذاتية</span></span>
+        <div class="ct"><span class="en">Full CV — experience, education &amp; skills.</span><span class="ar">السيرة الذاتية الكاملة — الخبرات والتعليم والمهارات.</span></div>
+      </div>
+      <a class="btn" href="cv/karim-al-gharbawi-cv.pdf" target="_blank" rel="noopener"><span class="en">VIEW CV ↗</span><span class="ar">السيرة الذاتية ↗</span></a>
+    </div>
+
+    <!-- Certificates: 5 slots below. Replace each name / organization / year and the href with your real certificate file or link -->
+    <div class="certs">
+      <span class="label"><span class="en">CERTIFICATES &amp; TRAINING</span><span class="ar">الشهادات والتدريبات</span></span>
+      <div class="cert">
+        <div><div class="ct"><span class="en">[Voice over and presentation/Sada Co. Digital]</span><span class="ar">[التعليق الصوتي والتقديم /شركة صدى للتدريب والإنتاج الرقمي]</span></div><div class="org"><span class="en">[Organization]</span><span class="ar">[الجهة المانحة]</span></div></div>
+        <div class="yr">[2026]</div>
+        <a class="viewcert" href="certificates/certificate-01.pdf" target="_blank" rel="noopener"><span class="en">VIEW ↗</span><span class="ar">عرض ↗</span></a>
+      </div>
+      <div class="cert">
+        <div><div class="ct"><span class="en">[Reels Video Shooting and Editing/Youth Hope Makers Foundation]</span><span class="ar">[تصوير ومونتاج فيديوهات الريلز/مؤسسة صناع الأمل الشبابي]</span></div><div class="org"><span class="en">[Organization]</span><span class="ar">[الجهة المانحة]</span></div></div>
+        <div class="yr">[2026]</div>
+        <a class="viewcert" href="certificates/certificate-02.pdf" target="_blank" rel="noopener"><span class="en">VIEW ↗</span><span class="ar">عرض ↗</span></a>
+      </div>
+      <div class="cert">
+        <div><div class="ct"><span class="en">[Training of Trainers (TOT/Nabd Al-Salam Association]</span><span class="ar">[إعداد مدربين/جمعية نبض السلام للصحة النفسية والمجتمعية]</span></div><div class="org"><span class="en">[Organization]</span><span class="ar">[الجهة المانحة]</span></div></div>
+        <div class="yr">[2026]</div>
+        <a class="viewcert" href="certificates/certificate-03.pdf" target="_blank" rel="noopener"><span class="en">VIEW ↗</span><span class="ar">عرض ↗</span></a>
+      </div>
+      <div class="cert">
+        <div><div class="ct"><span class="en">[Cinematic Filmmaking & AI Directing/Fay Techio Academy]</span><span class="ar">[التصوير السينمائي والإخراج بالذكاء الاصطناعي/أكاديمية التدريب التقني]</span></div><div class="org"><span class="en">[Organization]</span><span class="ar">[الجهة المانحة]</span></div></div>
+        <div class="yr">[2026]</div>
+        <a class="viewcert" href="certificates/certificate-04.pdf" target="_blank" rel="noopener"><span class="en">VIEW ↗</span><span class="ar">عرض ↗</span></a>
+      </div>
+      <div class="cert">
+        <div><div class="ct"><span class="en">[Certificate / Course Name]</span><span class="ar">[البرنامج التدريبي لصناعة الافلام ب استخدام AI / نادي الصداقة الاماراتي- الفلسطيني ]</span></div><div class="org"><span class="en">[Organization]</span><span class="ar">[الجهة المانحة]</span></div></div>
+        <div class="yr">[Year]</div>
+        <a class="viewcert" href="certificates/certificate-05.pdf" target="_blank" rel="noopener"><span class="en">VIEW ↗</span><span class="ar">عرض ↗</span></a>
+      </div>
+      <div class="cert">
+        <div><div class="ct"><span class="en">[New Certificate 06 — add title]</span><span class="ar">[أضف اسم الشهادة السادسة]</span></div><div class="org"><span class="en">[Add issuing organization]</span><span class="ar">[أضف الجهة المانحة]</span></div></div>
+        <div class="yr">[Year]</div>
+        <a class="viewcert" href="certificates/certificate-06.pdf" target="_blank" rel="noopener"><span class="en">VIEW ↗</span><span class="ar">عرض ↗</span></a>
+      </div>
+      <div class="cert">
+        <div><div class="ct"><span class="en">[New Certificate 07 — add title]</span><span class="ar">[أضف اسم الشهادة السابعة]</span></div><div class="org"><span class="en">[Add issuing organization]</span><span class="ar">[أضف الجهة المانحة]</span></div></div>
+        <div class="yr">[Year]</div>
+        <a class="viewcert" href="certificates/certificate-07.pdf" target="_blank" rel="noopener"><span class="en">VIEW ↗</span><span class="ar">عرض ↗</span></a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <div class="sechead reveal"><h2><span class="en">More than a voice.</span><span class="ar">أكثر من مجرد صوت.</span></h2></div>
+  <div class="svc reveal">
+    <div class="svcrow"><div class="n">01</div><div class="t"><span class="en">Voice Over</span><span class="ar">تعليق صوتي</span></div><div class="d"><span class="en">Commercial, documentary and narrative performance.</span><span class="ar">أداء إعلاني ووثائقي وسردي.</span></div></div>
+    <div class="svcrow"><div class="n">02</div><div class="t"><span class="en">Dubbing</span><span class="ar">دبلجة</span></div><div class="d"><span class="en">Character voice acting across languages.</span><span class="ar">تمثيل صوتي للشخصيات بلغات متعددة.</span></div></div>
+    <div class="svcrow"><div class="n">03</div><div class="t"><span class="en">Video Editing</span><span class="ar">مونتاج فيديو</span></div><div class="d"><span class="en">Story-first editing for podcasts and social media.</span><span class="ar">مونتاج يقدّم القصة أولاً للبودكاست والسوشال ميديا.</span></div></div>
+    <div class="svcrow"><div class="n">04</div><div class="t"><span class="en">Motion Graphics</span><span class="ar">موشن جرافيك</span></div><div class="d"><span class="en">Animated visual storytelling and motion design.</span><span class="ar">سرد بصري متحرك وتصميم حركي.</span></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sechead reveal"><h2><span class="en">From idea to final cut.</span><span class="ar">من الفكرة إلى اللقطة الأخيرة.</span></h2></div>
+  <div class="steps reveal">
+    <div class="step"><div class="n">01</div><div class="t"><span class="en">Discover</span><span class="ar">اكتشاف</span></div><p><span class="en">Understand the idea, audience and objective.</span><span class="ar">فهم الفكرة والجمهور والهدف.</span></p></div>
+    <div class="step"><div class="n">02</div><div class="t"><span class="en">Create</span><span class="ar">إنشاء</span></div><p><span class="en">Develop the voice, words or visual direction.</span><span class="ar">تطوير الصوت أو الكلمات أو الاتجاه البصري.</span></p></div>
+    <div class="step"><div class="n">03</div><div class="t"><span class="en">Refine</span><span class="ar">صقل</span></div><p><span class="en">Edit, polish and improve the final experience.</span><span class="ar">مونتاج وتلميع وتحسين التجربة النهائية.</span></p></div>
+    <div class="step"><div class="n">04</div><div class="t"><span class="en">Deliver</span><span class="ar">تسليم</span></div><p><span class="en">Prepare the final work for its intended platform.</span><span class="ar">تجهيز العمل النهائي للمنصة المستهدفة.</span></p></div>
+  </div>
+</div></section>
+
+
+<section id="portfolio-links"><div class="wrap">
+  <div class="sechead reveal">
+    <span class="label"><span class="en">PORTFOLIO / QUICK LINKS</span><span class="ar">روابط معرض الأعمال</span></span>
+    <h2><span class="en">The work, one click away.</span><span class="ar">أعمالي، على بُعد نقرة.</span></h2>
+    <p><span class="en">Choose a specialty and share its direct link when applying for a job or contacting a client.</span><span class="ar">اختر التخصص المناسب وانسخ رابطه المباشر عند التقدم لوظيفة أو التواصل مع عميل.</span></p>
+  </div>
+  <div class="quicklinks-grid reveal">
+    <article class="quicklink-card"><div class="ql-kicker">01 / VOICE OVER</div><h3><span class="en">Voice Over</span><span class="ar">التعليق الصوتي</span></h3><p><span class="en">Listen to voice-over samples and narration work.</span><span class="ar">استمع إلى نماذج التعليق الصوتي وأعمال السرد.</span></p><div class="quicklink-actions"><a href="#voice"><span class="en">Open section ↗</span><span class="ar">فتح القسم ↗</span></a><button type="button" class="copy-section-link" data-target="voice"><span class="en">Copy link</span><span class="ar">نسخ الرابط</span></button></div></article>
+    <article class="quicklink-card"><div class="ql-kicker">02 / DUBBING</div><h3><span class="en">Dubbing</span><span class="ar">الدبلجة</span></h3><p><span class="en">Explore character dubbing and voice acting samples.</span><span class="ar">شاهد نماذج الدبلجة والأداء الصوتي للشخصيات.</span></p><div class="quicklink-actions"><a href="#dubbing"><span class="en">Open section ↗</span><span class="ar">فتح القسم ↗</span></a><button type="button" class="copy-section-link" data-target="dubbing"><span class="en">Copy link</span><span class="ar">نسخ الرابط</span></button></div></article>
+    <article class="quicklink-card"><div class="ql-kicker">03 / VIDEO EDITING</div><h3><span class="en">Video Editing</span><span class="ar">مونتاج الفيديو</span></h3><p><span class="en">Go straight to selected video-editing projects.</span><span class="ar">انتقل مباشرة إلى نماذج وأعمال المونتاج.</span></p><div class="quicklink-actions"><a href="#editing"><span class="en">Open section ↗</span><span class="ar">فتح القسم ↗</span></a><button type="button" class="copy-section-link" data-target="editing"><span class="en">Copy link</span><span class="ar">نسخ الرابط</span></button></div></article>
+    <article class="quicklink-card"><div class="ql-kicker">04 / MOTION GRAPHICS</div><h3><span class="en">Motion Graphics</span><span class="ar">الموشن جرافيك</span></h3><p><span class="en">View motion design and animation projects.</span><span class="ar">شاهد أعمال الموشن جرافيك والتصميم الحركي.</span></p><div class="quicklink-actions"><a href="#motion"><span class="en">Open section ↗</span><span class="ar">فتح القسم ↗</span></a><button type="button" class="copy-section-link" data-target="motion"><span class="en">Copy link</span><span class="ar">نسخ الرابط</span></button></div></article>
+    <article class="quicklink-card"><div class="ql-kicker">05 / CERTIFICATES</div><h3><span class="en">Certificates</span><span class="ar">الشهادات</span></h3><p><span class="en">Review training certificates and credentials.</span><span class="ar">اطّلع على الشهادات والدورات والاعتمادات.</span></p><div class="quicklink-actions"><a href="#certificates"><span class="en">Open section ↗</span><span class="ar">فتح القسم ↗</span></a><button type="button" class="copy-section-link" data-target="certificates"><span class="en">Copy link</span><span class="ar">نسخ الرابط</span></button></div></article>
+    <article class="quicklink-card"><div class="ql-kicker">06 / CONTACT</div><h3><span class="en">Contact</span><span class="ar">التواصل</span></h3><p><span class="en">Open contact details to discuss a project or opportunity.</span><span class="ar">انتقل إلى بيانات التواصل لمناقشة مشروع أو فرصة عمل.</span></p><div class="quicklink-actions"><a href="#contact"><span class="en">Open section ↗</span><span class="ar">فتح القسم ↗</span></a><button type="button" class="copy-section-link" data-target="contact"><span class="en">Copy link</span><span class="ar">نسخ الرابط</span></button></div></article>
+  </div>
+  <p class="quicklinks-note"><span class="en">The copied address uses this website's current domain, so it remains correct after publishing the updated site.</span><span class="ar">الرابط المنسوخ يستخدم نطاق الموقع الحالي، لذلك سيعمل بعد نشر التحديث على استضافتك.</span></p>
+</div></section>
+
+<section id="contact" style="border-bottom:none;"><div class="wrap contact reveal">
+  <h2><span class="en">Have a story to tell?</span><span class="ar">عندك قصة تستاهل تُروى؟</span></h2>
+  <div class="sub2"><span class="en">Let's make it heard.</span><span class="ar">خلينا نخليها تُسمع.</span></div>
+  <a class="btn primary" href="mailto:karim.algharbawi@gmail.com"><span class="en">START A PROJECT →</span><span class="ar">ابدأ مشروعاً ←</span></a>
+  <div class="ccards">
+    <a class="ccard" href="https://www.instagram.com/kariim.gh?stkn=Z3ZlNTN0NGt2NGl2" target="_blank" rel="noopener">
+      <span class="go" aria-hidden="true">↗</span>
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.2"/><path d="M16.6 7.4v.01"/></svg></span>
+      <span class="tx"><span class="n"><span class="en">Instagram</span><span class="ar">انستغرام</span></span>
+      <span class="h">@kariim.gh</span></span>
+    </a>
+    <a class="ccard" href="https://wa.me/970569471100" target="_blank" rel="noopener">
+      <span class="go" aria-hidden="true">↗</span>
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-3.8A9 9 0 1 1 8 19.4L3 21z"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg></span>
+      <span class="tx"><span class="n"><span class="en">WhatsApp</span><span class="ar">واتساب</span></span>
+      <span class="h">+970 569 471 100</span></span>
+    </a>
+    <a class="ccard" href="mailto:karim.algharbawi@gmail.com">
+      <span class="go" aria-hidden="true">↗</span>
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></span>
+      <span class="tx"><span class="n"><span class="en">Email</span><span class="ar">إيميل</span></span>
+      <span class="h">karim.algharbawi@gmail.com</span></span>
+    </a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><div class="mark"><span class="en">KARIM</span><span class="ar">كريم</span></div>
+  <div class="tag"><span class="en">Voice Over · Dubbing · Editing · Writing</span><span class="ar">تعليق صوتي · دبلجة · مونتاج · كتابة</span></div></div>
+  <div class="fl">
+    <a href="#voice"><span class="en">Work</span><span class="ar">الأعمال</span></a>
+    <a href="#about"><span class="en">About</span><span class="ar">نبذة</span></a>
+    <a href="#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a>
+    <a href="https://www.instagram.com/kariim.gh?stkn=Z3ZlNTN0NGt2NGl2" target="_blank" rel="noopener"><span class="en">Instagram</span><span class="ar">انستغرام</span></a>
+    <a href="https://wa.me/970569471100" target="_blank" rel="noopener"><span class="en">WhatsApp</span><span class="ar">واتساب</span></a>
+  </div>
+  <div class="copy"><span class="en">© 2026 KARIM. ALL RIGHTS RESERVED.</span><span class="ar">© 2026 كريم. جميع الحقوق محفوظة.</span></div>
+</div></footer>
+
+<a class="fab" href="https://wa.me/970569471100" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-3.8A9 9 0 1 1 8 19.4L3 21z"/></svg><span class="en">Let's talk</span><span class="ar">تواصل معي</span></a>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var html=document.documentElement;
+  function setLang(lang){
+    html.setAttribute('data-lang', lang);
+    html.setAttribute('dir', lang==='ar' ? 'rtl' : 'ltr');
+    html.setAttribute('lang', lang);
+    try{ localStorage.setItem('karim_lang', lang); }catch(e){}
+  }
+  var saved=null;
+  try{ saved=localStorage.getItem('karim_lang'); }catch(e){}
+  var initial = saved || (navigator.language && navigator.language.toLowerCase().indexOf('ar')===0 ? 'ar' : 'en');
+  setLang(initial);
+
+  document.getElementById('langBtn').addEventListener('click', function(){
+    setLang(html.getAttribute('data-lang')==='ar' ? 'en' : 'ar');
+  });
+
+  var nav=document.getElementById('nav');
+  window.addEventListener('scroll',function(){ nav.classList.toggle('scrolled', window.scrollY>10); });
+  var els=document.querySelectorAll('.reveal');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.15});
+  els.forEach(function(el){ io.observe(el); });
+
+  /* Copy direct links to portfolio sections */
+  document.querySelectorAll('.copy-section-link').forEach(function(button){
+    button.addEventListener('click', async function(){
+      var target=button.getAttribute('data-target');
+      var url=window.location.href.split('#')[0]+'#'+target;
+      var original=button.innerHTML;
+      try{
+        if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(url);}
+        else{var field=document.createElement('textarea');field.value=url;field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();var copied=document.execCommand('copy');document.body.removeChild(field);if(!copied)throw new Error('Copy failed');}
+        button.textContent=document.documentElement.getAttribute('data-lang')==='ar'?'تم النسخ ✓':'Copied ✓';
+      }catch(error){window.prompt(document.documentElement.getAttribute('data-lang')==='ar'?'انسخ الرابط:':'Copy this link:',url);}
+      window.setTimeout(function(){button.innerHTML=original;},1800);
+    });
+  });
+
+  /* custom cursor */
+  var cur=document.getElementById('cursor');
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    window.addEventListener('mousemove',function(e){ cur.style.transform='translate('+(e.clientX-19)+'px,'+(e.clientY-19)+'px)'; });
+    document.querySelectorAll('[data-cursor], .playbtn').forEach(function(el){
+      el.addEventListener('mouseenter',function(){ cur.classList.add('grow'); cur.textContent=el.dataset.cursor||'PLAY'; });
+      el.addEventListener('mouseleave',function(){ cur.classList.remove('grow'); cur.textContent=''; });
+    });
+  }
+
+  /* show more / show less toggle buttons */
+  document.querySelectorAll('[data-showmore]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.dataset.showmore;
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      var next = !expanded;
+      btn.setAttribute('aria-expanded', String(next));
+      document.querySelectorAll('[data-extra="'+key+'"]').forEach(function(el){ el.hidden = !next; if(next) el.classList.add('in'); });
+      var extraBlock = document.getElementById(key+'Extra');
+      if(extraBlock) extraBlock.hidden = !next;
+      btn.querySelector('.more').hidden = next;
+      btn.querySelector('.less').hidden = !next;
+    });
+  });
+
+  /* mobile nav toggle */
+  var navToggle=document.querySelector('.navtoggle');
+  var navList=document.querySelector('#nav ul');
+  if(navToggle && navList){
+    navToggle.addEventListener('click', function(){
+      var open = navList.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(open));
+    });
+    navList.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){ navList.classList.remove('open'); });
+    });
+  }
+
+  /* hero voice halo: radial waveform + sound ripples + oscilloscope lines */
+  (function(){
+    var cv=document.getElementById('heroCanvas'); if(!cv) return;
+    var ctx=cv.getContext('2d'), hero=cv.closest('.hero'), GOLD='198,168,106', N=112;
+    var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var W=0,H=0,cx=0,cy=0,R=0, t=reduce?3:0, energy=.35, target=.35, px=-9999, py=-9999, running=false, visible=true, last=0, seeds=[];
+    for(var i=0;i<N;i++) seeds.push(Math.random()*6.283);
+
+    function resize(){
+      var r=hero.getBoundingClientRect(), d=Math.min(window.devicePixelRatio||1,2);
+      W=r.width; H=r.height; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0);
+      cx=W/2; cy=H*.52; R=Math.min(W,H)*(W<720?.3:.27);
+      if(reduce) frame(0);
+    }
+    function frame(dt){
+      t+=dt; energy+=(target-energy)*Math.min(1,dt*3);
+      ctx.clearRect(0,0,W,H);
+      var e=energy;
+
+      /* sound ripples */
+      for(var k=0;k<4;k++){
+        var p=((t*.22)+k/4)%1;
+        ctx.beginPath(); ctx.arc(cx,cy,R*(1.05+p*1.5),0,6.283);
+        ctx.strokeStyle='rgba('+GOLD+','+((1-p)*(.10+.16*e)).toFixed(3)+')'; ctx.lineWidth=1; ctx.stroke();
+      }
+
+      /* oscilloscope lines */
+      for(var L=0;L<3;L++){
+        ctx.beginPath();
+        for(var x=0;x<=W;x+=6){
+          var env=Math.pow(Math.sin(Math.PI*x/W),2);
+          var y=cy+Math.sin(x*(.011+L*.004)+t*(1.4+L*.6)+L*2)*H*(.03+.05*e)*env*(1+.5*Math.sin(x*.004-t));
+          x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+        }
+        ctx.strokeStyle='rgba('+GOLD+','+(.30-L*.08).toFixed(2)+')'; ctx.lineWidth=1.2; ctx.stroke();
+      }
+
+      /* radial waveform */
+      ctx.lineCap='round';
+      var lw=Math.max(1.6,6.283*R/N*.42);
+      for(var j=0;j<N;j++){
+        var a=j/N*6.283+t*.06, c=Math.cos(a), s=Math.sin(a);
+        var v=(Math.sin(j*.33+t*2.2)+Math.sin(j*.11-t*1.5)+.6*Math.sin(seeds[j]+t*3.4))/2.6;
+        var len=R*(.05+(.5+.5*v)*.40*(.3+.7*e));
+        var bx=cx+c*R, by=cy+s*R, dx=bx-px, dy=by-py;
+        len+=Math.max(0,1-Math.sqrt(dx*dx+dy*dy)/(R*.9))*R*.28;   /* reacts to finger / mouse */
+        ctx.beginPath(); ctx.moveTo(cx+c*(R-len*.35),cy+s*(R-len*.35)); ctx.lineTo(cx+c*(R+len),cy+s*(R+len));
+        ctx.strokeStyle='rgba('+GOLD+','+(.28+Math.min(.6,len/R*1.1)).toFixed(2)+')'; ctx.lineWidth=lw; ctx.stroke();
+      }
+      ctx.beginPath(); ctx.arc(cx,cy,R*.93,0,6.283);
+      ctx.strokeStyle='rgba('+GOLD+',.22)'; ctx.lineWidth=1; ctx.stroke();
+    }
+    function loop(ts){
+      if(!running) return;
+      var dt=Math.min(.05,(ts-last)/1000||0); last=ts; frame(dt); requestAnimationFrame(loop);
+    }
+    function start(){ if(reduce||running||!visible||document.hidden) return; running=true; last=performance.now(); requestAnimationFrame(loop); }
+    function stop(){ running=false; }
+
+    resize(); window.addEventListener('resize',resize);
+    if(!reduce){
+      new IntersectionObserver(function(en){ visible=en[0].isIntersecting; visible?start():stop(); }).observe(hero);
+      document.addEventListener('visibilitychange',function(){ document.hidden?stop():start(); });
+      hero.addEventListener('pointermove',function(ev){ var r=hero.getBoundingClientRect(); px=ev.clientX-r.left; py=ev.clientY-r.top; });
+      hero.addEventListener('pointerleave',function(){ px=py=-9999; });
+      start();
+    }
+    function set(on){ target=on?1:.35; }
+    document.addEventListener('play',function(){set(true);},true);
+    document.addEventListener('pause',function(){ setTimeout(function(){
+      set(Array.prototype.some.call(document.querySelectorAll('audio,video'),function(m){return !m.paused;}));
+    },50); },true);
+    document.addEventListener('ended',function(){set(false);},true);
+  })();
+
+  /* pause any other playing audio/video when a new one starts */
+var mediaEls = document.querySelectorAll('audio, video');
+mediaEls.forEach(function(media){
+  media.addEventListener('play', function(){
+    mediaEls.forEach(function(other){
+      if(other !== media && !other.paused){
+        other.pause();
+      }
+    });
+  });
+});
+});
+</script>
+
+<script>
+/* v2: media loading, single-player, UI feedback */
+(function(){
+  var vids=[].slice.call(document.querySelectorAll('video[data-src]'));
+  function load(v){ if(v.src) return; v.preload='metadata'; v.src=v.dataset.src+'#t=0.1'; v.load(); }
+  function box(v){ return v.closest('.mediabox'); }
+  vids.forEach(function(v){
+    var b=box(v);
+    v.addEventListener('loadeddata',function(){ b.classList.add('ready'); b.classList.remove('loading'); });
+    v.addEventListener('loadedmetadata',function(){ b.classList.add('ready'); });
+    v.addEventListener('waiting',function(){ b.classList.add('loading'); });
+    v.addEventListener('playing',function(){ b.classList.add('playing','ready'); b.classList.remove('loading'); });
+    v.addEventListener('canplay',function(){ b.classList.remove('loading'); });
+    v.addEventListener('pause',function(){ b.classList.remove('playing'); });
+    v.addEventListener('error',function(){ b.classList.add('ready'); b.classList.remove('loading'); });
+    /* tap on shell before loaded -> load & play */
+    b.addEventListener('click',function(){ if(!v.src){ load(v); b.classList.add('loading'); v.play().catch(function(){}); } },true);
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting && e.target.offsetParent!==null){ load(e.target); io.unobserve(e.target); } }); },{rootMargin:'400px 0px'});
+    vids.forEach(function(v){ io.observe(v); });
+    /* re-observe when hidden items are revealed */
+    document.querySelectorAll('[data-showmore]').forEach(function(btn){ btn.addEventListener('click',function(){ setTimeout(function(){ vids.forEach(function(v){ if(!v.src && v.offsetParent!==null) load(v); }); },50); }); });
+  } else vids.forEach(load);
+
+  /* only one media plays at a time + playing states */
+  var all=[].slice.call(document.querySelectorAll('audio,video'));
+  all.forEach(function(m){
+    m.addEventListener('play',function(){ all.forEach(function(o){ if(o!==m && !o.paused) o.pause(); }); var c=m.closest('.vcard,.reel'); if(c) c.classList.add('playing'); });
+    m.addEventListener('pause',function(){ var c=m.closest('.vcard,.reel'); if(c) c.classList.remove('playing'); });
+    m.addEventListener('ended',function(){ var c=m.closest('.vcard,.reel'); if(c) c.classList.remove('playing'); });
+  });
+
+  /* showreel big play button */
+  var reel=document.querySelector('.reel'); if(reel){
+    var pb=reel.querySelector('.playbtn'), au=reel.querySelector('audio');
+    pb.addEventListener('click',function(){ au.paused?au.play():au.pause(); });
+    au.addEventListener('play',function(){ pb.textContent='❚❚'; });
+    au.addEventListener('pause',function(){ pb.textContent='▶'; });
+  }
+
+  /* floating CTA after hero */
+  var fab=document.querySelector('.fab'), hero=document.querySelector('.hero');
+  function f(){ fab.classList.toggle('show', window.scrollY > hero.offsetHeight*0.6); }
+  window.addEventListener('scroll',f,{passive:true}); f();
+
+  /* hero canvas: pause when tab hidden is handled; prefetch reel audio on idle */
+  (window.requestIdleCallback||setTimeout)(function(){ var a=document.querySelector('.reel audio'); if(a) a.preload='auto'; });
+})();
+</script>
+</body>
+</html>
